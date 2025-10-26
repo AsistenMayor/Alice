@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Alice 💌</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #fde2f3, #c8f4f9);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+    }
+
+    h1 {
+      font-size: 2.8em;
+      color: #ff2d75;
+      margin-bottom: 10px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      max-width: 650px;
+      color: #333;
+      font-size: 1.2em;
+      line-height: 1.7;
+      margin: 20px;
+      animation: fadeIn 3s ease-in-out;
+    }
+
+    button {
+      background: linear-gradient(45deg, #ff4081, #ff77a9);
+      color: white;
+      border: none;
+      padding: 15px 35px;
+      border-radius: 40px;
+      font-size: 1.1em;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 4px 20px rgba(255, 105, 180, 0.5);
+      transition: 0.3s ease;
+      animation: floatBtn 3s ease-in-out infinite;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatBtn {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .sticker {
+      position: absolute;
+      width: 50px;
+      animation: float 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(-700px) rotate(360deg); opacity: 0; }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #fff;
+      border-radius: 50%;
+      animation: sparkle 3s ease-in-out infinite;
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/22/audio_3d2d49f34a.mp3?filename=sad-romantic-piano-ambient-10911.mp3" type="audio/mpeg">
+  </audio>
+
+  <h1>Untuk Alice 💖</h1>
+  <p>
+    Alice… aku tahu aku telah banyak salah dan membuatmu kecewa.  
+    Tapi jujur dari hatiku, aku hanya ingin memperbaiki semuanya.  
+    Aku rindu versi kita yang dulu — tertawa tanpa beban, percaya tanpa ragu.  
+    Tolong beri aku satu kesempatan lagi untuk membuktikan kalau aku bisa menjaga hati kamu.  
+  </p>
+
+  <button id="loveBtn">💗 Untuk Alice 💗</button>
+
+  <script>
+    const btn = document.getElementById('loveBtn');
+    btn.addEventListener('click', () => {
+      // Efek love terbang
+      for (let i = 0; i < 20; i++) {
+        const heart = document.createElement('div');
+        heart.textContent = '💖';
+        heart.style.position = 'absolute';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.bottom = '0';
+        heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+        heart.style.animation = 'float ' + (3 + Math.random() * 4) + 's linear forwards';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+      }
+
+      // Efek sparkle
+      for (let i = 0; i < 10; i++) {
+        const sp = document.createElement('div');
+        sp.className = 'sparkle';
+        sp.style.left = Math.random() * 100 + 'vw';
+        sp.style.top = Math.random() * 100 + 'vh';
+        sp.style.animationDuration = 2 + Math.random() * 3 + 's';
+        document.body.appendChild(sp);
+        setTimeout(() => sp.remove(), 4000);
+      }
+
+      alert("Terima kasih, Alice 💞 Aku janji tak akan sia-siakan lagi kepercayaanmu.");
+    });
+
+    // Stiker hidup
+    const stickers = [
+      "https://media.tenor.com/I6T6jA3PdxMAAAAi/pink-heart.gif",
+      "https://media.tenor.com/ggK_EVE3kXMAAAAi/butterfly-flying.gif",
+      "https://media.tenor.com/pvDjKUDGcFIAAAAi/heart-beat.gif"
+    ];
+
+    function releaseSticker() {
+      const img = document.createElement('img');
+      img.src = stickers[Math.floor(Math.random() * stickers.length)];
+      img.classList.add('sticker');
+      img.style.left = Math.random() * 100 + 'vw';
+      img.style.bottom = '0';
+      img.style.animationDuration = 5 + Math.random() * 5 + 's';
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 8000);
+    }
+
+    setInterval(releaseSticker, 1200);
+  </script>
+
+</body>
+</html>
